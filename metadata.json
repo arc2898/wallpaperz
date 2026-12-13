@@ -1,0 +1,11 @@
+{
+  "uuid": "wallpaperz@wallpaperz.dev",
+  "name": "Wallpaperz",
+  "developer-name": "arc",
+  "description": "Cycle through the wallpapers in a folder with Ctrl+, (next) and Ctrl+Shift+, (previous), with animated transitions like swww on Hyprland: wipe, grow, circle expansion and a coverflow-style swing — each playable in reverse, with selectable easing curves.",
+  "shell-version": ["50", "51"],
+  "settings-schema": "org.gnome.shell.extensions.wallpaperz",
+  "gettext-domain": "wallpaperz",
+  "version": 2,
+  "version-name": "1.0.1"
+}
