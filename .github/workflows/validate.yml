@@ -1,0 +1,25 @@
+name: Validate Wallpaperz
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install schema validation tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes libglib2.0-bin python3
+      - name: Run project validation
+        run: ./tests/validate.sh
