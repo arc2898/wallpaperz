@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.wallpaperz"
+          path="/org/gnome/shell/extensions/wallpaperz/">
+
+    <key name="folder" type="s">
+      <default>''</default>
+      <summary>Wallpaper folder</summary>
+      <description>
+        Folder containing the wallpapers to cycle through. Empty means
+        ~/Pictures/Wallpapers if it exists, otherwise ~/Pictures.
+      </description>
+    </key>
+
+    <key name="recursive" type="b">
+      <default>false</default>
+      <summary>Include subfolders</summary>
+      <description>
+        Also collect wallpapers from subfolders of the wallpaper folder.
+      </description>
+    </key>
+
+    <key name="order" type="s">
+      <choices>
+        <choice value="alphabetical"/>
+        <choice value="random"/>
+      </choices>
+      <default>'alphabetical'</default>
+      <summary>Cycling order</summary>
+      <description>
+        Alphabetical cycles through the folder in order (the Shift
+        shortcut goes backwards). Random picks a different wallpaper
+        on every shortcut press.
+      </description>
+    </key>
+
+    <key name="animation" type="s">
+      <choices>
+        <choice value="none"/>
+        <choice value="wipe"/>
+        <choice value="grow"/>
+        <choice value="circle"/>
+        <choice value="swing"/>
+        <choice value="random"/>
+      </choices>
+      <default>'wipe'</default>
+      <summary>Transition animation</summary>
+      <description>
+        Animation played over the desktop when the wallpaper changes:
+        none (GNOME default), wipe, grow (zoom from centre), circle
+        (a circle expanding from the centre) or swing (a coverflow-style
+        card swing hinged on one edge). Older values are mapped
+        automatically: fade-&gt;none, slide-&gt;wipe, shrink-&gt;grow reversed,
+        center-&gt;circle.
+      </description>
+    </key>
+
+    <key name="easing" type="s">
+      <choices>
+        <choice value="auto"/>
+        <choice value="back"/>
+        <choice value="cubic-out"/>
+        <choice value="cubic-in-out"/>
+        <choice value="elastic"/>
+        <choice value="bounce"/>
+        <choice value="circ-out"/>
+        <choice value="expo-out"/>
+        <choice value="linear"/>
+      </choices>
+      <default>'auto'</default>
+      <summary>Easing curve</summary>
+      <description>
+        Easing curve for the transition, like CoverflowAltTab's easing
+        setting. Auto keeps each animation's own default curve.
+      </description>
+    </key>
+
+    <key name="reverse-animation" type="b">
+      <default>false</default>
+      <summary>Reverse animation</summary>
+      <description>
+        Play the transition backwards: wipe reveals from the opposite
+        edge, grow becomes a zoom-out, and circle closes over the
+        previous wallpaper instead of expanding. The
+        previous-wallpaper shortcut reverses playback again on top
+        of this setting.
+      </description>
+    </key>
+
+    <key name="animation-duration" type="u">
+      <range min="0" max="5000"/>
+      <default>1200</default>
+      <summary>Animation duration</summary>
+      <description>Duration of the transition animation in milliseconds.</description>
+    </key>
+
+    <key name="set-both-variants" type="b">
+      <default>true</default>
+      <summary>Set light and dark wallpaper</summary>
+      <description>
+        Apply the same image to both picture-uri and picture-uri-dark,
+        so the wallpaper also changes in dark mode.
+      </description>
+    </key>
+
+    <key name="auto-advance-seconds" type="u">
+      <range min="0" max="86400"/>
+      <default>0</default>
+      <summary>Auto-change interval</summary>
+      <description>
+        Seconds between automatic wallpaper changes. 0 disables
+        automatic changing; the shortcuts always work regardless.
+      </description>
+    </key>
+
+    <key name="current-index" type="i">
+      <range min="-1" max="1000000"/>
+      <default>-1</default>
+      <summary>Index of the current wallpaper</summary>
+      <description>Internal state: index of the last wallpaper shown.</description>
+    </key>
+
+    <key name="current-file" type="s">
+      <default>''</default>
+      <summary>Current wallpaper file</summary>
+      <description>
+        Internal state: path of the last wallpaper shown, used to pick
+        up where we left off even if the folder contents changed.
+      </description>
+    </key>
+
+    <key name="next-wallpaper" type="as">
+      <default><![CDATA[['<Control>comma']]]></default>
+      <summary>Next wallpaper shortcut</summary>
+    </key>
+
+    <key name="prev-wallpaper" type="as">
+      <default><![CDATA[['<Control><Shift>comma']]]></default>
+      <summary>Previous wallpaper shortcut</summary>
+      <description>
+        Goes to the previous wallpaper, i.e. cycling in reverse order.
+      </description>
+    </key>
+
+  </schema>
+</schemalist>
