@@ -1,0 +1,7 @@
+# Compiled GNOME GSettings schemas
+schemas/gschemas.compiled
+
+# Local editor and operating-system files
+.DS_Store
+.idea/
+.vscode/
